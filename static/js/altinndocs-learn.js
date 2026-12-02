@@ -378,7 +378,9 @@ var getUrlParameter = function getUrlParameter(sPageURL) {
 jQuery(document).ready(function () {
     // Add link button for every
     var text, clip = new Clipboard('.anchor');
-    $("h1~h2,h1~h3,h1~h4,h1~h5,h1~h6").append(function (index, html) {
+    // Alle overskrifter med id i innholdet, også i ingressblokken på sider med undersider (.section-preamble),
+    // som ikke er søsken av h1 og derfor manglet ikonet med h1~h2 (Pilot 6, 2026-12-02)
+    $("#body-inner h2[id],#body-inner h3[id],#body-inner h4[id],#body-inner h5[id],#body-inner h6[id]").append(function (index, html) {
         var element = $(this);
         var url = document.location.origin + document.location.pathname;
         var link = url + "#" + element[0].id;
