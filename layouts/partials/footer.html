@@ -101,9 +101,11 @@
     <script src="{{"js/altinndocs.js" | relURL}}" defer></script>
     <script src="{{"js/altinndocs-learn.js" | relURL}}" defer></script>
 
-    <link href="{{"mermaid/mermaid.css" | relURL}}" type="text/css" rel="stylesheet"/>
-    <script src="{{"mermaid/mermaid.js" | relURL}}"></script>
+    {{/* Mermaid 10.9.1 (3,3 MB) lastes bare på sider som bruker kortkoden mermaid */}}
+    {{ if .HasShortcode "mermaid" }}
+    <script src="{{"mermaid/mermaid.min.js" | relURL}}"></script>
     <script>mermaid.initialize({startOnLoad:true});</script>
+    {{ end }}
 
     {{ partial "custom-footer.html" . }}
 
